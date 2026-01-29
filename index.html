@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday My Love ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #1b0033, #000);
+      color: #fff;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Floating stars & glitter */
+    .stars::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url('https://www.transparenttextures.com/patterns/stardust.png');
+      animation: moveStars 60s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes moveStars {
+      from { background-position: 0 0; }
+      to { background-position: 1000px 2000px; }
+    }
+
+    /* Welcome animation */
+    .welcome h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4rem;
+      opacity: 0;
+      animation: fadeInUp 3s forwards;
+    }
+
+    .welcome p {
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeInUp 3s forwards;
+      animation-delay: 2s;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll-hint {
+      margin-top: 50px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(10px); }
+    }
+
+    video, audio {
+      width: 90%;
+      max-width: 600px;
+      border-radius: 16px;
+      box-shadow: 0 0 40px rgba(255,105,180,0.4);
+      margin-top: 30px;
+    }
+
+    .title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+    }
+
+    .final-banner {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4.5rem;
+      color: #ffb6ff;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff6ec7; }
+      to { text-shadow: 0 0 30px #ff9ff3; }
+    }
+  </style>
+</head>
+<body class="stars">
+
+  <!-- Welcome Section -->
+  <section class="welcome" id="welcome">
+    <h1>Happy Birthday My Love 🎉</h1>
+    <p>To the most beautiful soul born on 30•01•2001 💖</p>
+    <div class="scroll-hint">⬇ Scroll down ⬇</div>
+  </section>
+
+  <!-- Video Section -->
+  <section id="video">
+    <div class="title">A Message From Me 💌</div>
+    <video id="videoMsg" controls>
+      <source src="happy_birthday.mp4" type="video/mp4">
+    </video>
+    <div class="scroll-hint">⬇ After the video, scroll down ⬇</div>
+  </section>
+
+  <!-- Voice Message -->
+  <section id="voice">
+    <div class="title">Close Your Eyes & Listen 🎧</div>
+    <audio id="voiceMsg" controls>
+      <source src="happy_birthday_song.mp3" type="audio/mpeg">
+    </audio>
+    <div class="scroll-hint">⬇ One more surprise below ⬇</div>
+  </section>
+
+  <!-- Song Section -->
+  <section id="song">
+    <div class="title">A Song Just For You 🎶</div>
+    <audio id="songMsg" controls>
+      <source src="love_song.mp3" type="audio/mpeg">
+    </audio>
+  </section>
+
+  <!-- Final Banner -->
+  <section id="final">
+    <div class="final-banner">Happy Birthday, My Love ❤️</div>
+    <p style="margin-top:20px; opacity:0.8;">Forever yours ✨</p>
+  </section>
+
+  <script>
+    const autoScroll = (element, targetId) => {
+      element.addEventListener('ended', () => {
+        document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
+      });
+    };
+
+    autoScroll(document.getElementById('videoMsg'), 'voice');
+    autoScroll(document.getElementById('voiceMsg'), 'song');
+    autoScroll(document.getElementById('songMsg'), 'final');
+  </script>
+
+</body>
+</html>
